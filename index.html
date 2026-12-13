@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kappa Barista | Artisanal Coffee</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#welcome" class="logo">☕ Kappa Barista</a>
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#delivery">Checkout</a></li>
+        <li>
+          <a href="#delivery" class="cart-btn">🛒 Cart (<span id="cartCount">0</span>)</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="welcome" class="hero-section">
+    <div class="hero-content">
+      <span class="badge">Handcrafted & Local</span>
+      <h1>Welcome to Kappa Barista</h1>
+      <p>Artisanal espresso, single-origin brews, and fresh oven pastries delivered straight to your door.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Browse Menu</a>
+        <a href="#delivery" class="btn btn-secondary">Checkout</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="section-title">
+      <h2>Order Menu</h2>
+      <p>Select items to add to your delivery cart</p>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <section id="delivery" class="delivery-section">
+    <div class="section-title">
+      <h2>Delivery & Checkout</h2>
+      <p>Enter your details below to finalize your order</p>
+    </div>
+
+    <div class="checkout-wrapper">
+      <div class="cart-summary-card">
+        <h3>Your Cart</h3>
+        <div id="cartItemsList" class="cart-items-list">
+          <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cartTotalDisplay">$0.00</span>
+        </div>
+      </div>
+
+      <form id="orderForm" class="delivery-form" action="https://formspree.io/f/xppwwzdn" method="POST">
+        <h3>Delivery Details</h3>
+        <div class="form-group">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" name="name" required placeholder="John Doe">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="custPhone">Phone Number *</label>
+            <input type="tel" id="custPhone" name="phone" required placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email Address</label>
+            <input type="email" id="custEmail" name="email" placeholder="john@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custAddress">Delivery Address *</label>
+          <textarea id="custAddress" name="deliveryAddress" rows="3" required placeholder="Street address, apartment, city"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="specialNotes">Instructions</label>
+          <input type="text" id="specialNotes" name="specialNotes" placeholder="Ring bell, leave at door, etc.">
+        </div>
+
+        <div class="form-group">
+          <label for="paymentMethod">Payment Options</label>
+          <select id="paymentMethod" name="paymentMethod">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="Card Reader at Door">Card Reader at Door</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-submit" id="submitBtn">Place Delivery Order</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Confirmation Status Modal -->
+  <div id="statusModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-icon" id="modalIcon">✅</span>
+      <h3 id="modalTitle">Order Confirmed</h3>
+      <p id="modalMessage">Your order has been sent to Kappa Barista!</p>
+      <button class="btn btn-primary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Kappa Barista. Direct Orders routed via Formspree</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
